@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>IN8bio, Inc. (Nasdaq: INAB) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the IN8bio (Nasdaq: INAB) investor relations page. Not affiliated with IN8bio, Inc.; the official IR site is https://investors.in8bio.com/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:slnt,wght,FLAR,VOLM@-12..0,100..900,0..100,0..100&amp;family=PT+Sans:ital,wght@0,400;0,700;1,400&amp;family=Fira+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#109ed1,#11a99d,deep=#253661" --strategy committed  (committed)
+     accent   #109ed1 oklch(0.656 0.129 230.8)
+     accent-2 #11a99d oklch(0.662 0.114 185.8)
+     deep     #253661 oklch(0.342 0.079 266.1)
+     measured: white on --accent-ink 6.97:1, --accent-ink on --paper 6.77:1, --text-mid on --tint 5.68:1 */
+  --H: 230.8; --Hn: 266.1;
+  --accent:        oklch(0.656 0.129 230.8); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.656 0.129 230.8 / 0.14);
+  --accent-lt:     oklch(0.86 0.085 230.8); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.092 230.8); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.080 230.8); /* hover */
+  --accent-2:      oklch(0.662 0.114 185.8); /* real */
+  --accent-2-lt:   oklch(0.86 0.091 185.8);
+  --accent-2-ink:  oklch(0.46 0.080 185.8);
+  --ink:           oklch(0.26 0.030 266.1); /* headings */
+  --deep:          oklch(0.25 0.063 266.1); /* permanently dark band */
+  --deep-2:        oklch(0.18 0.050 266.1); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 266.1);
+  --card:          oklch(0.996 0.001 266.1);
+  --tint:          oklch(0.965 0.020 230.8); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 230.8); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.030 266.1);
+  --text-mid:      oklch(0.49 0.030 266.1);
+  --line:          oklch(0.30 0.010 266.1 / 0.13);
+  --line-d:        oklch(0.98 0.011 230.8 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.080 230.8 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.011 230.8 / 0.05);
+  --serif:         'Commissioner', system-ui, sans-serif;
+  --sans:          'PT Sans', system-ui, sans-serif;
+  --mono:          'Fira Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:layer */
+:root{--wrap:1160px;--serif:'Commissioner',system-ui,sans-serif;--sans:'PT Sans','Commissioner',system-ui,sans-serif;--navy:#1b2a4d}
+body{font-size:17.5px;line-height:1.58}
+h1,h2,h3{font-variation-settings:'FLAR' 60;letter-spacing:-.022em;font-weight:640;text-wrap:balance}
+h1{font-size:clamp(2.75rem,5.5vw,5.3rem);line-height:1;letter-spacing:-.034em;font-weight:660}
+h2{font-size:clamp(2rem,3.7vw,3.2rem);line-height:1.06}
+h3{font-size:1.3rem;line-height:1.22;letter-spacing:-.012em}
+p+p{margin-top:.95em}
+.big{font-size:1.2rem;line-height:1.5;color:var(--text)}
+.nb{white-space:nowrap}
+sup.fn{font-family:var(--mono);font-size:.62em;line-height:0;vertical-align:.55em;white-space:nowrap;margin-left:.5px}
+sup.fn a{padding:7px 0;border-radius:3px;text-decoration:none}
+sup.fn a:hover{text-decoration:underline}
+sup.sep::before{content:","}
+.concept-note{background:var(--navy);color:#fff}
+.nav-logo img{height:40px;mix-blend-mode:multiply}
+.site-nav .arw{display:none}
+.btn{font-size:.98rem;font-weight:700;border-radius:99px;letter-spacing:0;padding:12px 24px}
+.btn-ghost{border-color:var(--accent-ink)}
+
+/* splits: one 50/50 seam, text on the wrap edge, copy sets the height */
+main>section.split{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:clip}
+.half{position:relative;min-width:0}
+.half.txt{padding:clamp(56px,7vw,104px) 0;display:flex;align-items:center}
+.half-in{width:min(510px,100% - 44px)}
+.left .half-in{margin-left:max(22px,calc(100% - var(--wrap)/2))}
+.right .half-in{margin-left:clamp(22px,6vw,84px)}
+.left .half-in{width:min(calc(var(--wrap)/2 - 64px),calc(100% - 66px))}
+.right .half-in{width:min(calc(var(--wrap)/2 - 84px),calc(100% - 110px))}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half figcaption{position:absolute;left:0;bottom:0;right:auto;max-width:92%;background:var(--navy);color:#fff;font-size:.82rem;line-height:1.35;padding:8px 14px}
+.txt h2{margin-bottom:22px}
+
+/* hero: the logo's 8 is the result */
+.hero .half{min-height:min(760px,calc(100vh - 110px))}
+.hero .lead{color:var(--text);margin-top:26px;font-size:clamp(1.12rem,1.45vw,1.28rem)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.eight{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,40px);padding:24px 22px 24px;color:var(--navy)}
+.e8{flex:none;height:clamp(440px,52vw,720px);width:auto;max-width:none;overflow:visible}
+.of{width:min(250px,38%);align-self:flex-end;padding-bottom:clamp(40px,5.4vw,88px)}
+.of p{margin:0}
+.of-n{font-family:var(--serif);font-variation-settings:'FLAR' 60;font-weight:680;font-size:clamp(3.4rem,6.4vw,6rem);line-height:.9;letter-spacing:-.045em;white-space:nowrap}
+.of .of-t{font-size:1.08rem;line-height:1.4;font-weight:700;margin-top:18px}
+.of .of-s{font-size:.95rem;margin-top:10px}
+.motif-pulse{stroke-dasharray:5 95;stroke-dashoffset:-34;animation:motif-run 11s linear infinite}
+@keyframes motif-run{to{stroke-dashoffset:-134}}
+.motif-dot{animation:motif-drift 5.5s ease-in-out calc(var(--i)*-.7s) infinite alternate}
+@keyframes motif-drift{from{transform:none}to{transform:translate(7px,-9px)}}
+.pause{position:absolute;right:14px;bottom:12px;min-height:44px;padding:0 12px;background:none;border:0;color:var(--navy);font-size:.88rem;font-family:var(--sans);text-decoration:underline;text-underline-offset:3px}
+.field :focus-visible{outline-color:var(--navy)}
+
+/* biology */
+.ways{margin-top:30px;border-top:2px solid var(--accent-2-ink)}
+.ways>div{padding:20px 0 0}
+.ways h3{margin-bottom:6px}
+
+/* leukemia */
+.aml-t h2{margin-bottom:24px}
+.aml{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(36px,4.4vw,64px);align-items:start}
+.plot,.rows{position:relative}
+.sum{position:absolute;right:0;bottom:2px;width:53%}
+.sum p{margin:0;max-width:none;color:#fff;line-height:1.42}
+.sum .n67{font-family:var(--serif);font-variation-settings:'FLAR' 60;font-weight:680;font-size:clamp(5rem,10.4vw,8.6rem);line-height:.86;letter-spacing:-.055em;margin:0 0 14px -.03em;white-space:nowrap}
+.sec-dark .big{color:#fff}
+.sec-dark p{color:oklch(0.91 0.02 250)}
+.sec-dark .n67{color:var(--accent-2-lt)}
+.lanes{--c:3rem;--y:13.1%}
+.lanes h3{margin-bottom:18px}
+.lanes ul{list-style:none;position:relative}
+.axis{position:relative;height:24px;margin:0 0 0 var(--c);font-family:var(--mono);font-size:.82rem;max-width:none}
+.axis span{position:absolute;left:calc(var(--p)*var(--y));transform:translateX(-50%);white-space:nowrap}
+.axis .yrs{transform:translateX(-.3em)}
+.grid{position:absolute;inset:24px 0 0 var(--c)}
+.grid i{position:absolute;top:0;height:var(--h);width:1px;left:calc(var(--p)*var(--y));background:oklch(1 0 0/.26)}
+.lanes li{display:grid;grid-template-columns:var(--c) minmax(0,1fr);align-items:center;min-height:33px}
+.pt{font-family:var(--mono);font-size:.86rem;color:oklch(0.91 0.02 250)}
+.track{display:flex;align-items:center}
+.track i{flex:none;position:relative;display:block;width:calc(var(--w)*.917);min-width:13px;height:15px;border-radius:8px;background:linear-gradient(to right,#17b9ac,#5cc4ee)}
+.r .track i::after,.l .track i::after{content:'';position:absolute;right:2.5px;top:2.5px;width:10px;height:10px;border-radius:50%;background:#fff}
+.l .track i::after{background:var(--deep);box-shadow:0 0 0 2px #fff inset}
+.x .track i,.d .track i{background:oklch(0.66 0.045 250)}
+.x .track i{border-radius:8px 0 0 8px}
+.x .track i::after,.d .track i::after{content:'';position:absolute;right:0;top:-4px;width:4px;height:23px;background:#fff}
+.mid .track i{border-radius:8px;background:linear-gradient(to right,#17b9ac,#3dbfcb) 0 0/var(--x) 100% no-repeat,oklch(0.50 0.045 255)}
+.mid .track i::after{right:auto;left:var(--x)}
+.st{font-size:.9rem;padding-left:10px;line-height:1.2;color:#fff;white-space:nowrap}
+.st{padding:2px 6px;margin-left:5px;background:#142043}
+.lanes .note{font-size:.88rem;margin-top:16px;max-width:none}
+
+/* engager */
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px clamp(36px,5vw,72px);align-items:end}
+.inf{width:100%;height:auto;max-width:none;margin:clamp(26px,3.6vw,48px) 0 18px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px}
+.trio h3{font-size:1.5rem;margin-bottom:8px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:16px 44px;margin-top:34px;padding-top:22px;border-top:2px solid var(--accent-2-ink)}
+.next p{margin:0}
+
+/* glioblastoma */
+.vs{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:end;margin:6px 0 24px}
+.vs p{margin:0;line-height:1.35}
+.vs b{display:block;font-family:var(--serif);font-variation-settings:'FLAR' 60;font-weight:680;letter-spacing:-.05em;line-height:.95;font-size:clamp(4.2rem,8vw,7rem);color:var(--accent-ink)}
+.vs p+p b{font-size:clamp(2.6rem,4.6vw,4rem);color:var(--text-mid)}
+.vs span{display:block;margin-top:8px;font-size:1rem}
+.mri{background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mri img{width:100%;max-width:860px;height:auto}
+.mri figcaption{background:var(--accent-2-ink)}
+
+/* pipeline */
+.one{margin-bottom:34px}.one p{margin-top:18px;max-width:none}
+.quote{font-family:var(--serif);font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.25;letter-spacing:-.018em;font-weight:420;color:var(--accent-2-ink)}
+.quote span{display:block;font-family:var(--sans);font-size:1rem;letter-spacing:0;color:var(--text-mid);margin-top:10px}
+.table-scroll{border-radius:0;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+table.fin{font-size:1rem}
+table.fin.pipe{min-width:820px;table-layout:fixed}
+.pipe th:nth-child(1){width:27%}.pipe th:nth-child(2){width:15%}.pipe th:nth-child(3){width:25%}
+table.fin.pipe th,table.fin.pipe td{vertical-align:top;padding:20px 24px 20px 0}
+table.fin.pipe th:first-child{padding-left:18px}
+.pipe tbody th{font-family:var(--serif);font-weight:650;font-size:1.45rem;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.pipe small{display:block;font-family:var(--sans);font-size:.95rem;font-weight:400;letter-spacing:0;color:var(--text-mid);margin-top:6px;line-height:1.35}
+.pipe tbody td:nth-child(2){font-weight:700;color:var(--accent-2-ink)}
+.news-h{margin:44px 0 8px}
+.news{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.news li{display:grid;grid-template-columns:7.2rem 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.news time{font-size:.95rem;color:var(--text-mid);white-space:nowrap}
+.news a{font-weight:700;line-height:1.35;color:var(--accent-ink)}
+.news a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* leadership */
+.founders img{object-position:46% 30%}
+.people{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.people img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.people b{display:block;font-family:var(--serif);font-weight:650;font-size:1.05rem;line-height:1.2;margin-top:14px;color:var(--ink)}
+.people li>span{display:block;font-size:.94rem;line-height:1.38;margin-top:5px;color:var(--text-mid)}
+
+/* investors */
+table.fin tbody tr:last-child>*{border-bottom:0}
+table.fin caption,table.fin thead th{background:none}
+#investors h2{font-size:clamp(1.9rem,3.05vw,2.6rem)}
+table.fin.q{min-width:500px;font-size:.93rem}
+table.fin.q caption{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.9rem;padding:12px 0}
+table.fin.q th,table.fin.q td{padding:13px 0 13px 14px}
+table.fin.q th:first-child{padding-left:0;font-weight:400;color:var(--text)}
+table.fin.q thead th{font-weight:700;vertical-align:bottom;line-height:1.2;color:var(--ink)}
+table.fin.q thead th:not(:first-child){text-align:right}
+table.fin.q td.num{font-size:.88rem;white-space:nowrap}
+.q td:nth-child(2){font-weight:500;color:var(--accent-ink)!important}
+#investors .table-scroll{background:none}
+.fine{font-size:1rem;margin-top:18px}
+.act{color:var(--navy);display:flex;align-items:center;padding:clamp(52px,6vw,88px) 0}
+.act .half-in{margin-left:clamp(22px,6vw,84px);width:min(calc(var(--wrap)/2 - 84px),calc(100% - 110px))}
+.tick{font-family:var(--serif);font-variation-settings:'FLAR' 60;font-weight:680;font-size:clamp(2.3rem,4.4vw,3.7rem);letter-spacing:-.04em;line-height:1;margin:0 0 24px}
+.acts{list-style:none;border-bottom:1.5px solid oklch(0.28 0.06 266/.55)}
+.acts a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:10px 0;border-top:1.5px solid oklch(0.28 0.06 266/.55);transition:padding .25s var(--ease),background .25s var(--ease)}
+.acts a:hover{padding-left:12px;background:oklch(1 0 0/.2)}
+.acts b{font-size:1.2rem;line-height:1.2}
+.acts span{font-size:.98rem;line-height:1.3;text-align:right}
+.contact{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;margin-top:26px}
+.contact p{margin:0}
+.contact a{display:inline-block;padding:3px 0;text-decoration:underline;text-underline-offset:3px}
+
+footer{background:var(--deep-2);color:oklch(0.88 0.02 250)}
+.fls,.market-note{color:oklch(0.84 0.02 250);max-width:none;font-size:.84rem}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot-logo{width:150px;height:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 26px;max-width:none}
+.footer-links a:hover{text-decoration:underline}
+.sources-wrap{margin-top:34px;padding-top:24px;border-top:1px solid var(--line-d)}
+.sources-h{font-weight:700;color:#fff;margin-bottom:10px}
+.sources{padding-left:1.8em;font-size:.9rem;line-height:1.5;display:grid;gap:8px}
+.sources li{overflow-wrap:anywhere;scroll-margin-top:100px}
+.sources li:target{background:oklch(1 0 0/.12)}
+.sources a{text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:1120px) and (min-width:901px){.nav-links{gap:15px}.e8{height:430px}}
+@media (max-width:900px){
+  body{font-size:17px}
+  main>section.split,.aml,.duo,.trio,.next,.news{grid-template-columns:minmax(0,1fr)}
+  .half.txt{padding:52px 0}
+  .left .half-in,.right .half-in,.act .half-in{width:auto;flex:1;margin-inline:22px;min-width:0}
+  .hero .half{min-height:0}
+  .half.photo{height:min(74vw,440px)}
+  .biology .photo,.founders{order:-1}
+  .mri{order:-1}.mri img{max-width:520px}
+  .duo{align-items:start}
+  .lanes{--c:2.3rem;--y:8.6%}
+  .track i{width:calc(var(--w)*.602)}
+  .plot{display:flex;flex-direction:column-reverse}
+  .sum{position:static;width:auto;margin-bottom:34px}
+  .grid i{height:100%}
+  .axis span{font-size:.75rem}
+  .st{font-size:.86rem;background:none}.grid i{background:oklch(1 0 0/.15)}
+  .eight{padding:34px 22px 64px;gap:16px}
+  .e8{height:auto;width:min(52%,300px)}
+  .of{width:auto;flex:1;padding-bottom:4px}
+  .inf{width:calc(100% + 24px);margin-inline:-12px}
+  .trio{gap:24px}
+  .contact{gap:20px}
+}
+@media (max-width:520px){
+  .vs{grid-template-columns:1fr}
+  .people{grid-template-columns:1fr;gap:18px}
+  .people li{display:grid;grid-template-columns:92px 1fr;column-gap:16px;align-content:center}
+  .people img{grid-row:1/3}
+  .people b{align-self:end;margin:0}
+  .news li{grid-template-columns:1fr;gap:2px}
+  .acts a{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+  .acts span{text-align:left}
+  .contact{grid-template-columns:1fr}
+  .of .of-t{font-size:1rem;margin-top:12px}
+  .of-n{font-size:3.1rem}
+}
+/* mc:surface */
+/* IN8bio surface system, derived from the logo's 8: every stock carries the same concentric loops on one 46px step.
+   Printed blue on white stock, BLIND WHITE on tint, negative on navy, white on the colour fields. Washes sit on top. */
+.sec-white{background-color:var(--paper);background-image:
+  linear-gradient(to bottom,oklch(0.965 0.02 210) 0,oklch(0.965 0.02 210/0) 260px),
+  linear-gradient(to right,oklch(0.99 0.004 266) 30%,oklch(0.99 0.004 266/0) 100%),
+  repeating-radial-gradient(circle at 100% 100%,oklch(0.46 0.092 231/.10) 0 1.2px,transparent 1.2px 46px)}
+.hero.sec-white,#investors.sec-white{background-image:
+  linear-gradient(100deg,oklch(0.99 0.004 266) 20%,oklch(0.96 0.026 200) 50%)}
+.sec-tint{background-color:var(--tint);background-image:
+  repeating-radial-gradient(circle at 50% 100%,oklch(1 0 0/.7) 0 1.5px,transparent 1.5px 46px),
+  linear-gradient(to bottom,oklch(0.965 0.02 200),oklch(0.94 0.032 225))}
+.sec-dark{background-color:var(--deep);background-image:
+  radial-gradient(70% 90% at 0 100%,oklch(0.38 0.075 215/.75),transparent 72%),
+  repeating-radial-gradient(circle at 0 100%,oklch(1 0 0/.05) 0 1.5px,transparent 1.5px 46px)}
+.field{background-color:#109ed1;background-image:
+  repeating-radial-gradient(circle at 100% 0,oklch(1 0 0/.13) 0 1.5px,transparent 1.5px 46px),
+  linear-gradient(205deg,#2bb8ac 0,#1fa9bf 48%,#2ba6d8 100%)}
+.table-scroll{background-color:transparent}
+#pipeline .table-scroll{background:var(--card)}
+@media print{.sec-white,.sec-tint,.sec-dark,.field{background-image:none}.field,.field *{background:#fff!important;color:#000!important}}
+@media (forced-colors:active){.motif-pulse{stroke:CanvasText}.track i{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with IN8bio, Inc. Official investor relations: <a href="https://investors.in8bio.com/" target="_blank" rel="noopener">investors.in8bio.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.png" alt="IN8bio" width="480" height="184"></span><span class="nav-tick">Nasdaq: INAB</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#biology">Gamma-delta T cells</a></li>
+        <li><a href="#leukemia">Leukemia</a></li>
+        <li><a href="#engager">INB-619</a></li>
+        <li><a href="#glioblastoma">Glioblastoma</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001740279&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://investors.in8bio.com/static-files/4264e38f-eb6f-4411-b9b1-1b44744ae854?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="split hero sec-white" id="hero" aria-labelledby="h-hero">
+  <div class="half txt left"><div class="half-in">
+    <h1 id="h-hero">Harnessing the power of <span class="nb">gamma-delta</span> T&nbsp;cells</h1>
+    <p class="lead">IN8bio is a clinical-stage biotech company developing a new class of treatments for autoimmune diseases and cancer, powered by gamma-delta (&gamma;&delta;) T&nbsp;cells, a rare but exceptionally potent white blood cell.<sup class="fn"><a href="#fn-1" id="fr-1" aria-label="Source 1">1</a></sup></p>
+    <p class="cta"><a class="btn btn-primary" href="https://investors.in8bio.com/static-files/4264e38f-eb6f-4411-b9b1-1b44744ae854?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation</a><a class="btn btn-ghost" href="#investors">Explore Quarterly Results</a></p>
+  </div></div>
+  <div class="half field eight" id="hero-motif">
+    <svg class="e8" viewBox="0 0 400 690" role="img" aria-label="The IN8bio figure eight, with a T cell in its upper loop">
+      <defs>
+        <clipPath id="c-cell"><circle cx="200" cy="160" r="79"/></clipPath>
+        <linearGradient id="g-rib" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9f3f6"/></linearGradient>
+        <mask id="m-rib" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="690"><rect width="400" height="690" fill="#fff"/><path d="M107.4,395 L276,246.3" stroke="#000" stroke-width="84" fill="none"/><path d="M200,160 L283,-10 L400,-10 L400,233 Z" fill="#000"/><g fill="#000"><circle cx="250" cy="61" r="25"/><circle cx="303" cy="205" r="26"/><circle cx="310.0" cy="61.5" r="24"/><circle cx="315.1" cy="142.5" r="22"/><circle cx="282.6" cy="112.9" r="21"/></g></mask>
+      </defs>
+      <image href="img/t-cell.jpg" x="121" y="81" width="158" height="158" clip-path="url(#c-cell)"/>
+      <g fill="none" stroke-width="62">
+        <path d="M107.4,395 L276,246.3 A115,115 0 1 0 124,246.3 L292.6,395 A140,140 0 1 1 107.4,395 Z" stroke="#ffffff" mask="url(#m-rib)"/>
+        <path d="M104.4,397.6 L279,243.7" stroke="url(#g-rib)"/>
+      </g>
+      <g fill="#ffffff">
+        <circle class="bite" style="--i:0" cx="250" cy="61" r="20"/>
+        <circle class="bite" style="--i:1" cx="303" cy="205" r="21"/>
+        <circle class="motif-dot" style="--i:2" cx="310.0" cy="61.5" r="19"/>
+        <circle class="motif-dot" style="--i:3" cx="315.1" cy="142.5" r="17"/>
+        <circle class="motif-dot" style="--i:4" cx="282.6" cy="112.9" r="16"/>
+        <circle class="motif-dot" style="--i:5" cx="320.7" cy="104.1" r="15"/>
+        <circle class="motif-dot" style="--i:6" cx="344.3" cy="196.5" r="14"/>
+        <circle class="motif-dot" style="--i:7" cx="349.4" cy="166.3" r="13"/>
+        <circle class="motif-dot" style="--i:8" cx="274.5" cy="31.2" r="12"/>
+        <circle class="motif-dot" style="--i:9" cx="289.8" cy="162.2" r="11"/>
+        <circle class="motif-dot" style="--i:10" cx="346.0" cy="133.3" r="10"/>
+        <circle class="motif-dot" style="--i:11" cx="376.4" cy="170.1" r="9"/>
+        <circle class="motif-dot" style="--i:12" cx="348.0" cy="66.5" r="8"/>
+        <circle class="motif-dot" style="--i:13" cx="375.7" cy="146.2" r="8"/>
+        <circle class="motif-dot" style="--i:14" cx="361.5" cy="117.2" r="7"/>
+        <circle class="motif-dot" style="--i:15" cx="297.3" cy="27.7" r="7"/>
+        <circle class="motif-dot" style="--i:16" cx="314.0" cy="28.7" r="6"/>
+        <circle class="motif-dot" style="--i:17" cx="282.9" cy="70.5" r="6"/>
+        <circle class="motif-dot" style="--i:18" cx="349.7" cy="87.7" r="5"/>
+        <circle class="motif-dot" style="--i:19" cx="326.2" cy="179.0" r="5"/>
+      </g>
+      <g stroke="#ffffff" stroke-width="10" stroke-linecap="round"><path d="M158,462H242M140,500H260M158,538H242"/></g>
+      <path class="motif-pulse" d="M107.4,395 L276,246.3 A115,115 0 1 0 124,246.3 L292.6,395 A140,140 0 1 1 107.4,395 Z" pathLength="100" fill="none" stroke="#0f7fb0" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <div class="of">
+      <p class="of-n"><span class="sr-only">8 </span>of 10</p>
+      <p class="of-t">evaluable patients with high-risk acute myeloid leukemia were alive and relapse-free at one year after a single infusion of <span class="nb">INB-100</span>.<sup class="fn"><a href="#fn-2" id="fr-2" aria-label="Source 2">2</a></sup></p>
+      <p class="of-s">Phase 1 trial, data as of October 30, 2026</p>
+    </div>
+    <button class="pause" type="button" data-motif-toggle aria-pressed="false">Pause motion</button>
+  </div>
+</section>
+
+<section class="split sec-tint" id="biology" aria-labelledby="h-bio">
+  <figure class="half photo"><img src="img/cells-brand.jpg" alt="Round, ruffled cells tinted in IN8bio blue and green" width="1920" height="1080" loading="lazy"><figcaption>From the IN8bio corporate presentation</figcaption></figure>
+  <div class="half txt right"><div class="half-in">
+    <h2 id="h-bio" class="reveal">One rare immune cell, put to work in two&nbsp;ways</h2>
+    <p class="big reveal">&gamma;&delta; T&nbsp;cells serve as a functional bridge between innate and adaptive immunity. They kill tumor cells directly, recruit other immune cells, and can tell healthy tissue from diseased tissue.<sup class="fn"><a href="#fn-3" id="fr-3" aria-label="Source 3">3</a></sup></p>
+    <div class="ways">
+      <div class="reveal"><h3>Engage the cells already in the&nbsp;body</h3><p>The <span class="nb">INB-600</span> platform makes T&nbsp;cell engagers designed to activate a person&rsquo;s own &gamma;&delta; T&nbsp;cells and turn them on disease-causing cells. <span class="nb">INB-619</span> is its CD19-targeting program.<span class="nb"><sup class="fn"><a href="#fn-4" id="fr-4" aria-label="Source 4">4</a></sup><sup class="fn sep"><a href="#fn-5" id="fr-5" aria-label="Source 5">5</a></sup></span></p></div>
+      <div class="reveal" style="--d:.08s"><h3>Deliver cells grown outside&nbsp;it</h3><p>DeltEx cell therapies expand and activate &gamma;&delta; T&nbsp;cells before infusion, from a donor for leukemia and from the patient for glioblastoma.<sup class="fn"><a href="#fn-5" aria-label="Source 5">5</a></sup></p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec-dark" id="leukemia" aria-labelledby="h-aml">
+  <div class="wrap aml">
+    <div class="aml-t">
+      <h2 id="h-aml" class="reveal">One infusion, remissions measured in&nbsp;years</h2>
+      <p class="big reveal"><span class="nb">INB-100</span> is made from a donor&rsquo;s &gamma;&delta; T&nbsp;cells and given once after a half-matched stem cell transplant. Patients had been through up to seven prior lines of therapy. No cytokine release syndrome, neurotoxicity (ICANS) or treatment-related serious adverse events were reported.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+      <p>Historical one-year progression-free survival in AML after half-matched transplant was 57.4% at the University of Kansas Cancer Center and 67.8% in an international registry (CIBMTR).<sup class="fn"><a href="#fn-6" id="fr-6" aria-label="Source 6">6</a></sup> These comparisons are descriptive, not from a randomized trial.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+    </div>
+    <div class="lanes reveal" data-viz>
+      <h3 id="h-lanes">AML patients dosed by October 30, 2026, by time since transplant</h3>
+      <div class="plot"><div class="rows">
+      <p class="axis" aria-hidden="true"><span style="--p:1">1</span><span style="--p:2">2</span><span style="--p:3">3</span><span style="--p:4">4</span><span style="--p:5">5</span><span style="--p:6" class="yrs">6 years</span></p>
+      <div class="grid" aria-hidden="true"><i style="--p:1;--h:100%"></i><i style="--p:2;--h:100%"></i><i style="--p:3;--h:54%"></i><i style="--p:4;--h:54%"></i><i style="--p:5;--h:54%"></i><i style="--p:6;--h:54%"></i></div>
+      <ul aria-labelledby="h-lanes">
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>002</span><span class="track"><i style="--w:93.57%"></i><span class="st">In remission</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>006</span><span class="track"><i style="--w:76.67%"></i><span class="st">In remission</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>010</span><span class="track"><i style="--w:56.90%"></i><span class="st">In remission</span></span></li>
+      <li class="l"><span class="pt"><span class="sr-only">Patient </span>003</span><span class="track"><i style="--w:50.12%"></i><span class="st">Lost to follow-up in remission</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>012</span><span class="track"><i style="--w:49.40%"></i><span class="st">In remission</span></span></li>
+      <li class="x mid"><span class="pt"><span class="sr-only">Patient </span>013</span><span class="track"><i style="--w:49.05%;--x:49.8%"></i><span class="st">Relapsed at about 20 months</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>014</span><span class="track"><i style="--w:48.45%"></i><span class="st">In remission</span></span></li>
+      <li class="d"><span class="pt"><span class="sr-only">Patient </span>007</span><span class="track"><i style="--w:18.10%"></i><span class="st">Died, not from progression</span></span></li>
+      <li class="x"><span class="pt"><span class="sr-only">Patient </span>024</span><span class="track"><i style="--w:13.57%"></i><span class="st">Died after relapse</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>028</span><span class="track"><i style="--w:12.86%"></i><span class="st">In remission</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>030</span><span class="track"><i style="--w:12.62%"></i><span class="st">In remission</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>029</span><span class="track"><i style="--w:12.26%"></i><span class="st">In remission</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>035</span><span class="track"><i style="--w:9.17%"></i><span class="st">In remission</span></span></li>
+      <li class="x"><span class="pt"><span class="sr-only">Patient </span>020</span><span class="track"><i style="--w:5.48%"></i><span class="st">Died after relapse</span></span></li>
+      <li class="r"><span class="pt"><span class="sr-only">Patient </span>037</span><span class="track"><i style="--w:0.83%"></i><span class="st">Newly dosed</span></span></li>
+      </ul></div>
+      <div class="sum"><p class="n67">6 of 7</p><p>AML patients with at least three years of follow-up stayed relapse-free beyond three years, including one later lost to follow-up in remission. The longest ongoing remission exceeds 6.5&nbsp;years.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p></div>
+      </div>
+      <p class="note">All 15 AML patients dosed at the data cutoff. Bar lengths are read from the published poster figure and are approximate.<sup class="fn"><a href="#fn-6" aria-label="Source 6">6</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec-white" id="engager" aria-labelledby="h-619">
+  <div class="wrap">
+    <div class="duo">
+      <h2 id="h-619" class="reveal"><span class="nb">INB-619</span> brings &gamma;&delta; T&nbsp;cells to the B&nbsp;cells behind autoimmune disease</h2>
+      <div><p class="big reveal">More than 90% of T&nbsp;cell engagers bind CD3, which activates the immune system broadly. <span class="nb">INB-619</span> is built to activate &gamma;&delta; T&nbsp;cells selectively. It is in preclinical studies for autoimmune disease and cancer.<span class="nb"><sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup><sup class="fn sep"><a href="#fn-4" aria-label="Source 4">4</a></sup></span></p></div>
+    </div>
+    <svg class="inf" viewBox="0 0 1140 380" role="img" aria-label="Diagram: a ribbon in the shape of a figure eight on its side. A gamma-delta T cell sits in the left loop, a B cell in the right loop, and the engager joins them at the crossing.">
+      <defs>
+        <linearGradient id="g-inf" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="1120" y2="0"><stop offset="0" stop-color="#11a99d"/><stop offset="1" stop-color="#109ed1"/></linearGradient>
+        <clipPath id="c-cell2"><circle cx="190" cy="190" r="112"/></clipPath>
+        <mask id="m-inf" maskUnits="userSpaceOnUse" x="0" y="0" width="1140" height="380"><rect width="1140" height="380" fill="#fff"/><path d="M249.2,327.8 L890.8,52.2" stroke="#000" stroke-width="62" fill="none"/></mask>
+      </defs>
+      <g fill="none" stroke="url(#g-inf)" stroke-width="42">
+        <path d="M249.2,327.8 L890.8,52.2 A150,150 0 1 1 890.8,327.8 L249.2,52.2 A150,150 0 1 0 249.2,327.8 Z" mask="url(#m-inf)"/>
+        <path d="M246.4,329 L893.6,51"/>
+      </g>
+      <image href="img/t-cell.jpg" x="78" y="78" width="224" height="224" clip-path="url(#c-cell2)"/>
+      <g stroke="#253661" stroke-width="7" stroke-linecap="round" fill="none">
+        <path d="M301,174h24M301,206h24"/><path d="M325,174l12,-9M325,206l12,9"/>
+        <path d="M352,190H478M662,190H800" stroke-width="5" stroke-dasharray="1 14"/>
+      </g>
+      <g transform="translate(950 190)"><circle r="92" fill="#cde4f1"/><circle cx="10" cy="6" r="50" fill="#8dbcd9"/>
+        <g stroke="#253661" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0,-92V-110M-7,-110H7" transform="rotate(15)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(45)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(75)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(105)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(135)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(165)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(195)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(225)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(255)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(315)"/><path d="M0,-92V-110M-7,-110H7" transform="rotate(345)"/><path d="M-92,0H-126M-126,-12V12"/></g></g>
+      <circle cx="570" cy="190" r="84" fill="#ffffff" stroke="#253661" stroke-width="6"/>
+      <g stroke="#253661" stroke-width="6" stroke-linecap="round" fill="none"><path d="M556,178C566,158 574,158 584,178M538,208V226C538,240 552,240 558,240"/></g>
+      <g><ellipse cx="524" cy="176" rx="15" ry="27" fill="#11a99d" transform="rotate(14 524 176)"/><ellipse cx="550" cy="182" rx="15" ry="27" fill="#0b6f68" transform="rotate(14 550 182)"/>
+        <ellipse cx="590" cy="182" rx="15" ry="27" fill="#253661" transform="rotate(-14 590 182)"/><ellipse cx="616" cy="176" rx="15" ry="27" fill="#109ed1" transform="rotate(-14 616 176)"/>
+        <circle cx="572" cy="240" r="15" fill="#11a99d"/></g>
+    </svg>
+    <div class="trio">
+      <div class="reveal"><h3>&gamma;&delta; T&nbsp;cell</h3><p>One end binds the &gamma;&delta; T&nbsp;cell receptor. In the lab it expanded both major types: V&delta;2 cells, which patrol the blood, and V&delta;1 cells, which live in tissue.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p></div>
+      <div class="reveal" style="--d:.08s"><h3><span class="nb">INB-619</span></h3><p>A single molecule of about 75&nbsp;kDa with built-in co-stimulation. In the lab, killing markers rose with dose while IL-6, a clinical marker of cytokine release syndrome, stayed flat.<span class="nb"><sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup><sup class="fn sep"><a href="#fn-3" aria-label="Source 3">3</a></sup></span></p></div>
+      <div class="reveal" style="--d:.16s"><h3>CD19+ B&nbsp;cell</h3><p>The other end binds CD19. In a lab culture of human blood cells mixed with a CD19+ leukemia cell line, CD19+ cells fell from 66% to 0.07%. It also depleted B&nbsp;cells from a donor with lupus across a range of doses.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p></div>
+    </div>
+    <div class="next reveal"><p>In October 2026, <i>Nature Reviews Drug Discovery</i> included <span class="nb">INB-619</span> in a review of next-generation immune cell engagers for autoimmune disease.<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></p><p><b>Next:</b> initial animal data. IN8bio said on November 5 that it remains on track to report them by year-end 2026.<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></p></div>
+  </div>
+</section>
+
+<section class="split sec-tint" id="glioblastoma" aria-labelledby="h-gbm">
+  <div class="half txt left"><div class="half-in">
+    <h2 id="h-gbm" class="reveal">Nearly double the time without progression in&nbsp;glioblastoma</h2>
+    <div class="vs reveal">
+      <p><b>13.0</b><span>months median progression-free survival, 14&nbsp;repeat-dose patients</span></p>
+      <p><b>6.6</b><span>months, 10 patients on standard of care</span></p>
+    </div>
+    <p>Median overall survival was 20.9 months against 13.2, and half of repeat-dose patients were alive at two years against one in ten controls.<sup class="fn"><a href="#fn-7" id="fr-7" aria-label="Source 7">7</a></sup> In these small groups, with controls enrolled at the same centers but not randomized, the progression-free difference was statistically significant (p&nbsp;=&nbsp;0.0033) and the survival difference was not (p&nbsp;=&nbsp;0.2).<span class="nb"><sup class="fn"><a href="#fn-8" id="fr-8" aria-label="Source 8">8</a></sup><sup class="fn sep"><a href="#fn-3" aria-label="Source 3">3</a></sup></span></p>
+    <p>The patient&rsquo;s own &gamma;&delta; T&nbsp;cells are engineered to resist chemotherapy, then placed at the tumor site alongside it. In July 2026, IN8bio announced publication of the Phase 1 results in the <i>Journal of Clinical Oncology</i>.<sup class="fn"><a href="#fn-9" id="fr-9" aria-label="Source 9">9</a></sup></p>
+    <p><span class="nb">INB-400</span> holds FDA Orphan Drug Designation for malignant glioma.<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup> Phase 2 enrollment has been suspended since September 2024 to conserve capital. The IND remains open and the company has sought FDA guidance on a regulatory path.<sup class="fn"><a href="#fn-5" aria-label="Source 5">5</a></sup></p>
+  </div></div>
+  <figure class="half mri"><img src="img/mri-017.jpg" alt="Axial MRI brain scan with a bright ring-shaped tumor in one frontal lobe" width="1038" height="873" loading="lazy"><figcaption><span class="nb">INB-200</span> patient 017 at diagnosis, from the corporate presentation</figcaption></figure>
+</section>
+
+<section class="sec-white" id="pipeline" aria-labelledby="h-pipe">
+  <div class="wrap">
+    <div class="one"><h2 id="h-pipe" class="reveal">Three programs built on one cell&nbsp;type</h2>
+    <p class="quote reveal">&ldquo;We are the most clinically advanced gamma-delta T&nbsp;cell-focused company&rdquo; <span>IN8bio, Form 10-Q, November 2026<sup class="fn"><a href="#fn-5" aria-label="Source 5">5</a></sup></span></p></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Pipeline table">
+      <table class="fin pipe"><caption class="sr-only">IN8bio pipeline</caption>
+        <thead><tr><th scope="col">Program</th><th scope="col">Stage</th><th scope="col">Approach</th><th scope="col">Latest and next</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="nb">INB-619</span><small>Autoimmune disease and oncology</small></th><td>Preclinical</td><td>&gamma;&delta; T&nbsp;cell engager targeting CD19</td><td>Initial animal data expected by year-end 2026<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></td></tr>
+          <tr><th scope="row"><span class="nb">INB-100</span><small>High-risk leukemia, after transplant</small></th><td>Phase 1</td><td>DeltEx donor-derived &gamma;&delta; T&nbsp;cells</td><td>Enrollment and dosing complete, 25 patients treated. More follow-up expected in late 2027<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></td></tr>
+          <tr><th scope="row"><span class="nb">INB-200/400</span><small>Newly diagnosed glioblastoma</small></th><td>Phase 1 / Phase 2</td><td>DeltEx drug-resistant &gamma;&delta; T&nbsp;cells from the patient</td><td>Final results presented in November 2026.<sup class="fn"><a href="#fn-7" aria-label="Source 7">7</a></sup> Phase 2 enrollment suspended<sup class="fn"><a href="#fn-5" aria-label="Source 5">5</a></sup></td></tr>
+        </tbody></table>
+    </div>
+    <h3 class="news-h">Recent announcements</h3>
+    <ul class="news">
+      <li><time datetime="2026-12-14">Dec 14, 2026</time><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-presents-positive-phase-1-data-demonstrating-durable-long?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Phase 1 <span class="nb">INB-100</span> data at ASH: durable remissions in high-risk AML</a></li>
+      <li><time datetime="2026-11-16">Nov 16, 2026</time><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-reports-updated-glioblastoma-data-sno-2026-demonstrating?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Updated glioblastoma data at the Society for Neuro-Oncology meeting</a></li>
+      <li><time datetime="2026-11-05">Nov 5, 2026</time><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-reports-third-quarter-2026-financial-results-and-recent?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Third quarter 2026 financial results and business highlights</a></li>
+      <li><time datetime="2026-09-09">Sep 9, 2026</time><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-appoints-oxana-polyakova-phd-senior-vice-president?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Oxana Polyakova, Ph.D., appointed Senior Vice President of Research &amp; Development</a></li>
+      <li><time datetime="2026-07-09">Jul 9, 2026</time><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-announces-publication-journal-clinical-oncology?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener"><span class="nb">INB-200</span> Phase 1 results published in the Journal of Clinical Oncology</a></li>
+      <li><time datetime="2026-06-03">Jun 3, 2026</time><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-announces-publication-nature-communications-highlighting?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Review of &gamma;&delta; T&nbsp;cell engineering published in Nature Communications</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="split sec-tint" id="leadership" aria-labelledby="h-team">
+  <figure class="half photo founders"><img src="img/founders.jpg" alt="William Ho standing beside Lawrence Lamb, who is seated, in a laboratory" width="950" height="734" loading="lazy"><figcaption>Co-founders William Ho, Chief Executive Officer, and Lawrence Lamb, Ph.D., Chief Scientific Officer</figcaption></figure>
+  <div class="half txt right"><div class="half-in">
+    <h2 id="h-team" class="reveal">More than 35 years of &gamma;&delta; T&nbsp;cell&nbsp;expertise</h2>
+    <p class="big reveal">William Ho and Lawrence Lamb, Ph.D., co-founded IN8bio and still lead it. The team pairs &gamma;&delta; T&nbsp;cell science with experience in cell therapy, finance and commercialization.<span class="nb"><sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup><sup class="fn sep"><a href="#fn-10" id="fr-10" aria-label="Source 10">10</a></sup></span></p>
+    <ul class="people">
+      <li class="reveal"><img src="img/polyakova.jpg" alt="Oxana Polyakova" width="520" height="520" loading="lazy"><b>Oxana Polyakova, Ph.D.</b><span>SVP, Research and Development. Formerly Chief Scientific Officer, LAVA Therapeutics<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></span></li>
+      <li class="reveal" style="--d:.08s"><img src="img/rochlin.jpg" alt="Kate Rochlin" width="520" height="520" loading="lazy"><b>Kate Rochlin, Ph.D.</b><span>President and Chief Operating Officer</span></li>
+      <li class="reveal" style="--d:.16s"><img src="img/mccall.jpg" alt="Patrick McCall" width="520" height="520" loading="lazy"><b>Patrick McCall</b><span>Chief Financial Officer</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="split sec-white" id="investors" aria-labelledby="h-inv">
+  <div class="half txt left"><div class="half-in">
+    <h2 id="h-inv" class="reveal">Third quarter 2026&nbsp;results</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Quarterly results table">
+      <table class="fin q"><caption>In thousands, except per share. Unaudited</caption>
+        <thead><tr><th scope="col">Period ended Sep 30</th><th scope="col">Q3 2026</th><th scope="col">Q3 2025</th><th scope="col">9 mo. 2026</th><th scope="col">9 mo. 2025</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Research and development</th><td class="num">$2,599</td><td class="num">$2,104</td><td class="num">$7,705</td><td class="num">$7,563</td></tr>
+          <tr><th scope="row">General and administrative</th><td class="num">2,122</td><td class="num">1,863</td><td class="num">7,217</td><td class="num">7,265</td></tr>
+          <tr><th scope="row">Net loss</th><td class="num">$(4,592)</td><td class="num">$(3,854)</td><td class="num">$(14,463)</td><td class="num">$(14,498)</td></tr>
+          <tr><th scope="row">Net loss per share</th><td class="num">$(0.24)</td><td class="num">$(0.85)</td><td class="num">$(0.74)</td><td class="num">$(4.18)</td></tr>
+        </tbody></table>
+    </div>
+    <p class="fine">The increase in research spending was due primarily to preclinical costs for the T&nbsp;cell engager platform.<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup> Cash was $14.0 million at September 30, 2026. IN8bio has no product revenue.<sup class="fn"><a href="#fn-5" aria-label="Source 5">5</a></sup></p>
+    <p class="fine">In December 2025, the initial closing of a private placement brought net proceeds of $18.5 million.<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></p>
+  </div></div>
+  <div class="half field act"><div class="half-in">
+    <p class="tick">Nasdaq: INAB</p>
+    <ul class="acts">
+      <li><a href="https://investors.in8bio.com/static-files/4264e38f-eb6f-4411-b9b1-1b44744ae854?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>View Investor Presentation</b><span>September 2026, PDF</span></a></li>
+      <li><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-reports-third-quarter-2026-financial-results-and-recent?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>Explore Quarterly Results</b><span>Third quarter release</span></a></li>
+      <li><a href="https://investors.in8bio.com/ir-resources/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>Sign up for investor alerts</b><span>News, events and SEC filings by email</span></a></li>
+      <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001740279&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener"><b>Read the SEC filings</b><span>All filings on EDGAR</span></a></li>
+    </ul>
+    <div class="contact">
+      <p><b>Investor contact</b><br>Patrick McCall, Chief Financial Officer<br><a href="mailto:pfmccall@in8bio.com">pfmccall@in8bio.com</a><br><a href="tel:+16469335603">646.933.5603</a></p>
+      <p><b>Headquarters</b><br>Empire State Building<br>350 5th Avenue, Suite 5330<br>New York, NY 10118</p>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <img class="foot-logo" src="img/logo-white.png" alt="IN8bio" width="480" height="183">
+  <p class="footer-links"><a href="https://investors.in8bio.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001740279&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://investors.in8bio.com/news-events/events-presentations?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Events and presentations</a><a href="https://in8bio.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=in8bio-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">in8bio.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://investors.in8bio.com/static-files/4264e38f-eb6f-4411-b9b1-1b44744ae854" target="_blank" rel="noopener">IN8bio corporate presentation, September 2026</a>: company description (slide 3), team (4), cell image (6), CD3 engagers (10), INB-619 in vitro data (15 to 17 and 19 to 22), co-stimulation and cell types (24), patient 017 scan (26)</li>
+  <li id="fn-2"><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-presents-positive-phase-1-data-demonstrating-durable-long" target="_blank" rel="noopener">INB-100 press release, ASH 2026 Annual Meeting</a>, Dec 14, 2026</li>
+  <li id="fn-3"><a href="https://www.sec.gov/Archives/edgar/data/1740279/000119312526104181/0001193125-26-104181-index.htm" target="_blank" rel="noopener">Form 10-K for the year ended December 31, 2025</a>, filed Mar 12, 2026: gamma-delta T cell biology, IL-6, glioblastoma control group, Orphan Drug Designation, private placement</li>
+  <li id="fn-4"><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-reports-third-quarter-2026-financial-results-and-recent" target="_blank" rel="noopener">Third quarter 2026 results press release</a>, Nov 5, 2026</li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1740279/000119312526449876/0001193125-26-449876-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 5, 2026</li>
+  <li id="fn-6"><a href="https://investors.in8bio.com/static-files/92630f1f-16d4-449e-a61f-1b4f60e976b7" target="_blank" rel="noopener">INB-100 poster, ASH 2026 Annual Meeting</a>: AML patient timelines, one-year outcomes and historical comparison groups</li>
+  <li id="fn-7"><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-reports-updated-glioblastoma-data-sno-2026-demonstrating" target="_blank" rel="noopener">INB-200/400 press release, SNO 2026 Annual Meeting</a>, Nov 16, 2026, data as of Oct 30, 2026</li>
+  <li id="fn-8"><a href="https://investors.in8bio.com/static-files/d97d7452-4f70-4c25-affd-3f92ca5f294b" target="_blank" rel="noopener">INB-200/400 slides, SNO 2026 Annual Meeting</a>: survival curves and p-values (slide 11)</li>
+  <li id="fn-9"><a href="https://investors.in8bio.com/news-releases/news-release-details/in8bio-announces-publication-journal-clinical-oncology" target="_blank" rel="noopener">Journal of Clinical Oncology publication press release</a>, Jul 9, 2026</li>
+  <li id="fn-10"><a href="https://in8bio.com/management/" target="_blank" rel="noopener">IN8bio management page</a>, in8bio.com, Dec 2026</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official IN8bio investor relations website. It is not affiliated with, endorsed by, or maintained by IN8bio, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://investors.in8bio.com/">investors.in8bio.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, about which its Form 10-Q for the quarter ended September 30, 2026 says there is substantial doubt; continued listing on Nasdaq; the timing and outcome of preclinical studies, including initial in vivo data for INB-619; whether interim or early clinical results will be predictive of later results; the timing of clinical follow-up and FDA guidance; the funding and possible resumption of enrollment in the INB-400 trial; reliance on third parties; retention of key personnel; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from IN8bio's Form 10-K for 2025, its Form 10-Q for the quarter ended September 30, 2026, its September 2026 corporate presentation, its 2026 ASH and SNO presentations and press releases through December 14, 2026, the latest available when this page was built. All IN8bio product candidates are investigational and none has been approved for sale. Early trial results are not indicative of future results.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
